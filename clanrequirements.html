@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>STREET SYNERGY DINASTY</title>
+<link href="https://i.postimg.cc/28T5kwx2/Background-Eraser-20260303-004055947.png" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url('') center/contain no-repeat fixed;
+  color:#fff;
+  padding:20px;
+}
+
+.card{
+  width:480px;
+  max-width:100%;
+  background: f7c06a0;
+  backdrop-filter:blur(12px);
+  border:1px solid white;
+  border-radius:18px;
+  padding:60px 24px 24px;
+  position:relative;
+}
+
+.card::before{
+  content:"SSD PH";
+  position:absolute;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.5);
+  padding:4px 12px;
+  font-size:11px;
+  letter-spacing:2px;
+  border:1px solid white;
+  border-radius:20px;
+  z-index:2;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  top:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:url('https://i.postimg.cc/RZ3Qv26C/1774958140518.jpg') center/cover no-repeat;
+  border:2px solid rgba(255,255,255,.5);
+  backdrop-filter:blur(3px);
+  z-index:3;
+}
+
+h2{text-align:center;font-size:15px;letter-spacing:2px;margin-bottom:6px;}
+.owner{text-align:center;font-size:12px;opacity:.85;margin-bottom:12px;}
+h3{font-size:13px;margin:14px 0 6px;border-bottom:1px solid white );padding-bottom:4px;}
+
+label{display:block;font-size:12px;font-weight:600;margin-top:8px;}
+input, select, textarea, button{
+  width:100%;
+  padding:9px 12px;
+  border-radius:8px;
+  border:1px solid white;
+  background:rgba(0,0,0,.35);
+  color:#fff;
+  font-size:13px;
+}
+textarea{height:70px;resize:none}
+input[type=checkbox]{width:auto}
+
+.checks label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:400;
+  margin-top:4px;
+}
+
+button{
+  margin-top:16px;
+  border: 1px solid white;
+  background:linear-gradient(90deg,ff7c06a0);
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.watermark{
+  position:absolute;
+  bottom:8px;
+  right:12px;
+  font-size:10px;
+  opacity:.6;
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.65);
+  z-index:9999;
+}
+.popup.show{display:flex}
+.popup .box{
+  background:rgba(20,20,20,.95);
+  border:1px solid white;
+  border-radius:16px;
+  padding:22px;
+  width:300px;
+  text-align:center;
+  color:#fff;
+}
+.popup .check{
+  font-size:36px;
+  color:#20c997;
+}
+.popup button{margin-top:14px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<form id="SSDForm" novalidate>
+
+<h2>APPLICATION FORM</h2>
+<div class="owner">Clan Owner: <strong>ACE</strong></div>
+
+<h3>PERSONAL DETAILS</h3>
+<label>Where are you from, club</label>
+<input name="club_from" required>
+<label>Real Full Name</label>
+<input name="full_name" required>
+<label>Age</label>
+<input type="number" name="age" required>
+<label>CPM Name</label>
+<input name="cpm_name" required>
+<label>CPM ID Number</label>
+<input name="cpm_id" required>
+<label>CPM Started</label>
+<input name="cpm_started" required>
+
+<h3>MORE INFORMATION</h3>
+<label>Why were you removed</label>
+<textarea name="removed_reason" required></textarea>
+<label>Old Club Owner</label>
+<input name="old_owner" required>
+<label>Always active?</label>
+<select name="always_active" required>
+  <option value="">Select</option>
+  <option>Always</option>
+  <option>Sometimes</option>
+  <option>Rarely</option>
+</select>
+<label>Why join our club</label>
+<textarea name="join_reason" required></textarea>
+
+<h3>IN GAME DETAILS</h3>
+<div class="checks">
+  <label><input type="checkbox" name="gg_user"> GG USER</label>
+  <label><input type="checkbox" name="donater"> DONATER</label>
+  <label><input type="checkbox" name="racer"> RACER</label>
+  <label><input type="checkbox" name="designer"> DESIGNER</label>
+  <label><input type="checkbox" name="recruiter"> RECRUITER</label>
+  <label><input type="checkbox" name="videographer"> VIDEOGRAPHER</label>
+  <label><input type="checkbox" name="solid_member"> SOLID MEMBER</label>
+</div>
+
+<h3>SELFIE & VALID ID</h3>
+<label>Face Selfie</label>
+<input type="file" id="selfie" accept="image/*" required>
+<label>Valid ID or Any Id</label>
+<input type="file" id="valid_id" accept="image/*" required>
+
+<label>Recruiter Name</label>
+<input name="recruiter_name" required>
+
+<button type="submit" id="submitBtn">Submit Application</button>
+<div class="watermark">Made by AIVANSARTE</div>
+</form>
+</div>
+
+<div id="successPopup" class="popup">
+  <div class="box">
+    <div class="check">✔</div>
+    <h3>Submitted Successfully</h3>
+    <p>Your application has been sent to SSD.</p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+const BOT_TOKEN = "8425075409:AAGtGH7SF3yGWGoC23kK04CGaafcVTqc44w";
+const CHAT_IDS = [""];
+
+const popup = document.getElementById("successPopup");
+const submitBtn = document.getElementById("submitBtn");
+
+function closePopup() {
+  popup.classList.remove("show");
+}
+
+document.getElementById("ssdForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target;
+
+  // REQUIRED FIELDS
+  if (!form.checkValidity()) {
+    alert("Complete all required fields.");
+    return;
+  }
+
+  const fd = new FormData(form);
+
+  // CHECKBOX VALIDATION
+  const checkboxes = ["gg_user","donater","racer","designer","recruiter","videographer","solid_member"];
+  const isAnyChecked = checkboxes.some(name => fd.get(name));
+  if (!isAnyChecked) {
+    alert("Please check at least one checkbox (including SOLID MEMBER).");
+    return;
+  }
+
+  const ingameDetails = checkboxes
+    .map(name => `• <b>${name.toUpperCase()}</b>: ${fd.get(name) ? '✅ Yes' : '❌ No'}`)
+    .join("\n");
+
+  const text = 
+`<b> SSD PH APPLICATION</b>
+━━━━━━━━━━━━━━━━
+
+<b>👤 Personal Info</b>
+━━━━━━━━━━━━━
+• Name: ${fd.get('full_name')}
+• Age: ${fd.get('age')}
+• From Club: ${fd.get('club_from')}
+
+<b>🏆 CPM Details</b>
+━━━━━━━━━━━━━
+• Name: ${fd.get('cpm_name')}
+• ID: ${fd.get('cpm_id')}
+• Started: ${fd.get('cpm_started')}
+
+<b>ℹ️ Reason Info</b>
+━━━━━━━━━━━━━
+• Why removed: ${fd.get('removed_reason')}
+• Old Club Owner: ${fd.get('old_owner')}
+• Always Active: ${fd.get('always_active')}
+• Why join: ${fd.get('join_reason')}
+
+<b>✅ In-Game Details</b>
+━━━━━━━━━━━━━
+${ingameDetails}
+
+<b>Recruiter</b>
+━━━━━━━━━━━━━
+• ${fd.get('recruiter_name')}
+`;
+
+  // SHOW SENDING...
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = "Sending...";
+  submitBtn.disabled = true;
+
+  // SEND ALL MESSAGES + PHOTOS IN PARALLEL
+  const sendPromises = CHAT_IDS.map(chat_id => {
+    const msgs = [];
+    // text
+    msgs.push(fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id, text, parse_mode: "HTML" })
+    }));
+    // photos
+    ["selfie","valid_id"].forEach(id => {
+      const fileInput = document.getElementById(id);
+      if(fileInput.files.length > 0){
+        const f = new FormData();
+        f.append("chat_id", chat_id);
+        f.append("photo", fileInput.files[0]);
+        msgs.push(fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method:"POST", body: f }));
+      }
+    });
+    return Promise.all(msgs);
+  });
+
+  await Promise.all(sendPromises);
+
+  // SHOW SUCCESS
+  popup.classList.add("show");
+
+  // CLEAR FORM + FILE INPUTS
+  form.reset();
+  const fileInputs = form.querySelectorAll('input[type="file"]');
+  fileInputs.forEach(f => f.value = "");
+
+  // RESET BUTTON
+  submitBtn.textContent = originalText;
+  submitBtn.disabled = false;
+});
+</script>
+</body>
+</html>
